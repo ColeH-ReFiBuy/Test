@@ -2,8 +2,8 @@ name: Calendar Notifier
 
 on:
   schedule:
-    # Check for upcoming events every 5 minutes
-    - cron: '*/5 * * * *'
+    # Check for upcoming events every 15 minutes
+    - cron: '*/15 * * * *'
     # Morning summary at 12:00 UTC (8am EDT / 7am EST)
     - cron: '0 12 * * *'
   workflow_dispatch:

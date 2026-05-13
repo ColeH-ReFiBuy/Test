@@ -69,13 +69,13 @@ def format_event_time(event):
     return "All day"
 
 def check_upcoming_reminders():
-    """Check for events starting in the next 5-10 minutes and send reminders."""
+    """Check for events starting in the next 10-20 minutes and send reminders."""
     service = get_calendar_service()
     now = datetime.utcnow()
 
-    # Look for events starting in 5-10 minutes
-    window_start = now + timedelta(minutes=5)
-    window_end = now + timedelta(minutes=10)
+    # Look for events starting in 10-20 minutes (gives ~15 min warning)
+    window_start = now + timedelta(minutes=10)
+    window_end = now + timedelta(minutes=20)
 
     events = get_upcoming_events(service, window_start, window_end)
 
@@ -84,7 +84,7 @@ def check_upcoming_reminders():
         time_str = format_event_time(event)
         location = event.get("location", "")
 
-        msg = f":bell: *Reminder:* {summary} starts in 5 minutes!"
+        msg = f":bell: *Reminder:* {summary} starts in ~15 minutes!"
         if location:
             msg += f"\n:round_pushpin: {location}"
 
